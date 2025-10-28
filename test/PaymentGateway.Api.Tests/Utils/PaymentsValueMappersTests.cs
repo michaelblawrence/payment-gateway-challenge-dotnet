@@ -50,7 +50,7 @@ public class PaymentsValueMappersTests
     public void ExtractPaymentStatus_AuthorizedResponse_ShouldReturnAuthorized()
     {
         // Arrange
-        var bankResponse = new BankProcessPaymentSuccessResponse { IsAuthorized = true };
+        var bankResponse = new AcquiringBankClient.ProcessPaymentSuccessResponse { IsAuthorized = true };
 
         // Act
         var result = PaymentsValueMappers.ExtractPaymentStatus(bankResponse);
@@ -63,7 +63,7 @@ public class PaymentsValueMappersTests
     public void ExtractPaymentStatus_DeclinedResponse_ShouldReturnDeclined()
     {
         // Arrange
-        var bankResponse = new BankProcessPaymentSuccessResponse { IsAuthorized = false };
+        var bankResponse = new AcquiringBankClient.ProcessPaymentSuccessResponse { IsAuthorized = false };
 
         // Act
         var result = PaymentsValueMappers.ExtractPaymentStatus(bankResponse);
@@ -76,7 +76,7 @@ public class PaymentsValueMappersTests
     public void ExtractPaymentStatus_NullResponse_ShouldReturnRejected()
     {
         // Arrange
-        BankProcessPaymentSuccessResponse? bankResponse = null;
+        AcquiringBankClient.ProcessPaymentSuccessResponse? bankResponse = null;
 
         // Act
         var result = PaymentsValueMappers.ExtractPaymentStatus(bankResponse);

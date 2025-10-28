@@ -21,7 +21,7 @@ public class PaymentsService
     public async Task<PostPaymentResponse> ProcessPaymentAsync(PostPaymentRequest validatedPayload)
     {
         var requestId = Guid.NewGuid();
-        var bankRequest = new BankProcessPaymentRequest()
+        var bankRequest = new AcquiringBankClient.ProcessPaymentRequest()
         {
             CardNumber = validatedPayload.CardNumber,
             ExpiryDate = PaymentsValueMappers.ToExpiryDateString(validatedPayload.ExpiryMonth, validatedPayload.ExpiryYear),
