@@ -15,7 +15,7 @@ public class AcquiringBankClient
         _logger = logger;
     }
 
-    public async Task<BankProcessPaymentSuccessResponse?> ProcessAsync(BankProcessPaymentRequest validatedPayload, CancellationToken cancellationToken = default)
+    public async Task<ProcessPaymentSuccessResponse?> ProcessAsync(ProcessPaymentRequest validatedPayload, CancellationToken cancellationToken = default)
     {
         var response = await _httpClient.PostAsJsonAsync($"{BaseUrl}/payments", validatedPayload, cancellationToken);
         if (!response.IsSuccessStatusCode)
@@ -28,11 +28,11 @@ public class AcquiringBankClient
         return await ExtractSuccessResponse(response, cancellationToken);
     }
 
-    private async Task<BankProcessPaymentSuccessResponse?> ExtractSuccessResponse(HttpResponseMessage response, CancellationToken cancellationToken)
+    private async Task<ProcessPaymentSuccessResponse?> ExtractSuccessResponse(HttpResponseMessage response, CancellationToken cancellationToken)
     {
         try
         {
-            return await response.Content.ReadFromJsonAsync<BankProcessPaymentSuccessResponse>(cancellationToken);
+            return await response.Content.ReadFromJsonAsync<ProcessPaymentSuccessResponse>(cancellationToken);
         }
         catch (Exception ex)
         {
@@ -40,11 +40,11 @@ public class AcquiringBankClient
             return null;
         }
     }
-    private async Task<BankProcessPaymentErrorResponse?> ExtractErrorResponse(HttpResponseMessage response, CancellationToken cancellationToken)
+    private async Task<ProcessPaymentErrorResponse?> ExtractErrorResponse(HttpResponseMessage response, CancellationToken cancellationToken)
     {
         try
         {
-            return await response.Content.ReadFromJsonAsync<BankProcessPaymentErrorResponse>(cancellationToken);
+            return await response.Content.ReadFromJsonAsync<ProcessPaymentErrorResponse>(cancellationToken);
         }
         catch (Exception ex)
         {
@@ -53,38 +53,36 @@ public class AcquiringBankClient
         }
     }
 
-}
+    public class ProcessPaymentRequest
+    {
+        [JsonPropertyName("card_number")]
+        public required string CardNumber { get; set; }
 
-// TODO: extract api model classes?
-public class BankProcessPaymentRequest
-{
-    [JsonPropertyName("card_number")]
-    public required string CardNumber { get; set; }
+        [JsonPropertyName("expiry_date")]
+        public required string ExpiryDate { get; set; }
 
-    [JsonPropertyName("expiry_date")]
-    public required string ExpiryDate { get; set; }
+        [JsonPropertyName("currency")]
+        public required string Currency { get; set; }
 
-    [JsonPropertyName("currency")]
-    public required string Currency { get; set; }
+        [JsonPropertyName("amount")]
+        public int Amount { get; set; }
 
-    [JsonPropertyName("amount")]
-    public int Amount { get; set; }
+        [JsonPropertyName("cvv")]
+        public required string Cvv { get; set; }
+    }
 
-    [JsonPropertyName("cvv")]
-    public required string Cvv { get; set; }
-}
+    public class ProcessPaymentSuccessResponse
+    {
+        [JsonPropertyName("authorized")]
+        public bool IsAuthorized { get; set; }
 
-public class BankProcessPaymentSuccessResponse
-{
-    [JsonPropertyName("authorized")]
-    public bool IsAuthorized { get; set; }
+        [JsonPropertyName("authorization_code")]
+        public string? AuthorizationCode { get; set; }
+    }
 
-    [JsonPropertyName("authorization_code")]
-    public string? AuthorizationCode { get; set; }
-}
-
-public class BankProcessPaymentErrorResponse
-{
-    [JsonPropertyName("error_message")]
-    public required string ErrorMessage { get; set; }
+    public class ProcessPaymentErrorResponse
+    {
+        [JsonPropertyName("error_message")]
+        public required string ErrorMessage { get; set; }
+    }
 }

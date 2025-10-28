@@ -19,7 +19,7 @@ public static class PaymentsValueMappers
         return lastFour.ToString();
     }
 
-    public static PaymentStatus ExtractPaymentStatus(BankProcessPaymentSuccessResponse? response)
+    public static PaymentStatus ExtractPaymentStatus(AcquiringBankClient.ProcessPaymentSuccessResponse? response)
     {
         if (response is null)
             return PaymentStatus.Rejected;
