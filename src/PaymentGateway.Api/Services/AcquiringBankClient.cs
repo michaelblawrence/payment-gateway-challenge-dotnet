@@ -80,7 +80,7 @@ public class BankProcessPaymentSuccessResponse
     public bool IsAuthorized { get; set; }
 
     [JsonPropertyName("authorization_code")]
-    public required string AuthorizationCode { get; set; }
+    public string? AuthorizationCode { get; set; }
 }
 
 public class BankProcessPaymentErrorResponse
