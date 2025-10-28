@@ -33,7 +33,7 @@ public class PaymentsController : Controller
     public async Task<ActionResult<PostPaymentResponse>> ProcessPaymentAsync(PostPaymentRequest payload)
     {
         var expiry = new DateTime(payload.ExpiryYear, payload.ExpiryMonth, 1); // assumes card expires on 1st day of the month
-        if (expiry < DateTime.Today) return new BadRequestObjectResult("Expired card"); // TODO: check error response
+        if (expiry <= DateTime.Today) return new BadRequestObjectResult("Expired card");
 
         var response = await _paymentsService.ProcessPaymentAsync(payload);
         return new OkObjectResult(response);
