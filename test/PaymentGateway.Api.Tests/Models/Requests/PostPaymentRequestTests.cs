@@ -9,10 +9,13 @@ public class PostPaymentRequestTests
     [Fact]
     public void ValidRequest_ShouldPassValidation()
     {
+        // Arrange
         var request = GetValidRequest();
 
+        // Act
         var isValid = TryValidateModel(request, out var validationResults);
 
+        // Assert
         Assert.True(isValid, "Valid request");
         Assert.Empty(validationResults);
     }
@@ -25,11 +28,14 @@ public class PostPaymentRequestTests
     [InlineData("", "Empty string")]
     public void CardNumber_InvalidFormatOrLength_ShouldFailValidation(string cardNumber, string reason)
     {
+        // Arrange
         var request = GetValidRequest();
         request.CardNumber = cardNumber;
 
+        // Act
         var isValid = TryValidateModel(request, out var validationResults);
 
+        // Assert
         Assert.False(isValid, reason);
         Assert.Contains(validationResults, r => r.MemberNames.Contains(nameof(PostPaymentRequest.CardNumber)));
     }
@@ -39,11 +45,14 @@ public class PostPaymentRequestTests
     [InlineData(13, "Above valid month range")]
     public void ExpiryMonth_OutOfRange_ShouldFailValidation(int month, string reason)
     {
+        // Arrange
         var request = GetValidRequest();
         request.ExpiryMonth = month;
 
+        // Act
         var isValid = TryValidateModel(request, out var validationResults);
 
+        // Assert
         Assert.False(isValid, reason);
         Assert.Contains(validationResults, r => r.MemberNames.Contains(nameof(PostPaymentRequest.ExpiryMonth)));
     }
@@ -53,11 +62,14 @@ public class PostPaymentRequestTests
     [InlineData(2101, "Above expected card expiry year range (sane defaults)")]
     public void ExpiryYear_OutOfRange_ShouldFailValidation(int year, string reason)
     {
+        // Arrange
         var request = GetValidRequest();
         request.ExpiryYear = year;
 
+        // Act
         var isValid = TryValidateModel(request, out var validationResults);
 
+        // Assert
         Assert.False(isValid, reason);
         Assert.Contains(validationResults, r => r.MemberNames.Contains(nameof(PostPaymentRequest.ExpiryYear)));
     }
@@ -69,11 +81,14 @@ public class PostPaymentRequestTests
     [InlineData(null, "Required field")]
     public void Currency_InvalidCode_ShouldFailValidation(string currency, string reason)
     {
+        // Arrange
         var request = GetValidRequest();
         request.Currency = currency;
 
+        // Act
         var isValid = TryValidateModel(request, out var validationResults);
 
+        // Assert
         Assert.False(isValid, reason);
         Assert.Contains(validationResults, r => r.MemberNames.Contains(nameof(PostPaymentRequest.Currency)));
     }
@@ -84,11 +99,14 @@ public class PostPaymentRequestTests
     [InlineData(100_000 * 100 + 1, "Above maximum range")]
     public void Amount_OutOfRange_ShouldFailValidation(int amount, string reason)
     {
+        // Arrange
         var request = GetValidRequest();
         request.Amount = amount;
 
+        // Act
         var isValid = TryValidateModel(request, out var validationResults);
 
+        // Assert
         Assert.False(isValid, reason);
         Assert.Contains(validationResults, r => r.MemberNames.Contains(nameof(PostPaymentRequest.Amount)));
     }
@@ -100,11 +118,14 @@ public class PostPaymentRequestTests
     [InlineData(null, "Required field")]
     public void Cvv_InvalidFormatOrLength_ShouldFailValidation(string cvv, string reason)
     {
+        // Arrange
         var request = GetValidRequest();
         request.Cvv = cvv;
 
+        // Act
         var isValid = TryValidateModel(request, out var validationResults);
 
+        // Assert
         Assert.False(isValid, reason);
         Assert.Contains(validationResults, r => r.MemberNames.Contains(nameof(PostPaymentRequest.Cvv)));
     }
